@@ -24,5 +24,5 @@ List of stage names, Special Weapons, and etceteras that we are aware of.
 * マルチミサイル
 * ジェットパック
 * アメフラシ
-*ウルトラハンコ
+* ウルトラハンコ
 * ナイスダマ
