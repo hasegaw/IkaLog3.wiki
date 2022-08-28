@@ -34,6 +34,7 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 * Port existing scenes from spl1/spl2
 * The detection allows cause-of-detection, and gathering its training data automatically.
 * no technical challenges; just allow black and yellow color in background
+* Prequisties: game_map
 
 ### inkling_tracker
 
