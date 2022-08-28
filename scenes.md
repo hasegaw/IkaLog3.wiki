@@ -26,6 +26,7 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 
 * Condition: The match actually started and the timer started counting.
 * Detection of the timing allows us detecting team colors, number of players, and weapon types eventually.
+* Required by: some of inkling_tracker tasks
 
 ### game_dead
 
