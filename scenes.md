@@ -54,6 +54,7 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 
 * Condition: The match actually started and the timer started counting.
 * Detection: Detection of the timing allows us detecting team colors, number of players, and weapon types eventually.
+* event: on_game_gosign
 * Required by: some of inkling_tracker tasks
 * Provides: Game start timing detection
 * Provides: In-game state tracking
@@ -62,6 +63,7 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 
 * Condition: The player is dead, and counting down until respawn.
 * Detection: Timing of death, cause of death
+* event: on_game_dead
 * The detection allows cause-of-detection, and gathering its training data automatically.
 * Milestone 1 (done)
     * Initial port from spl2 working (needs update for accuracy)
@@ -96,6 +98,7 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 ### game_finish
 
 * Condition: The match finished (GAME!) and the match results will show up
+* event: on_game_finish
 * port existing scenes from spl2
 * no technical challenges expected
 * Provides: Result scenes tracking
@@ -103,6 +106,7 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 ### game_kill
 
 * Condition: The player splatted someone
+* event: on_game_kill
 * Note: Rename event name from kill to "splat" or something?
 * port existing scenes from spl1/spl2
 * no technical challenges expected
@@ -115,11 +119,13 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 
 ### special_gauge
 
+* event: on_game_special_gauge_update
 * Try porting existing implementation
 * no technical challenges expected
 
 ### low_ink
 
+* event: game_low_ink
 * port existing scenes from spl1/spl2
 * no technical challenges expected
 
@@ -127,6 +133,7 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 
 * Condtion: Start of the match.
 * Detection: Stage and Match type 
+* event: on_game_start
 * Required by: Ranked match battles
 
 ## lobby
@@ -134,6 +141,9 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 ### public lobby (based on world premiere)
 
 * Condition: In matchmaking / matchmaking has done 
+* event: on_lobby_matching
+* event: on_lobby_matched
+* event: on_lobby_matching_canceled
 * Milestone 1 (done)
     * minimum implementation: lobby_matching, lobby_matched, lobby_matching_canceled
     * ja_JP mask
