@@ -14,7 +14,12 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 
 * Detect the scoreboard after a match.
 * This allows detecting true end-of-match timing.
-* detailed reading: support of tri-colors
+
+* Milestone 1 (done)
+    * Detect (A) button in yellow
+* Milestone 2
+    * More accurate detector
+    * detailed reading: support of tri-colors
     * Need to support 2:2:4, 2:4:2, 4:2:2 players format
     * crop right line image of table -> k means by 3 or 4 centroids -> determine hue# of each team -> determine top of each table
     * Need re-work if the code is hard-coded for 2 squads mode, so consider tri-color scoreboard at the design of implementation
@@ -31,7 +36,8 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 ### game_dead
 
 * Condition: The player is dead, and counting down until respawn.
-* Port existing scenes from spl1/spl2
+* Initial port from spl2 working
+* Background of cause-of-death changed (dark, mono -> dark, colored) 
 * The detection allows cause-of-detection, and gathering its training data automatically.
 * no technical challenges; just allow black and yellow color in background
 * Prequisties: game_map
