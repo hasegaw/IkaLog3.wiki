@@ -6,15 +6,28 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 
 ### lobby_matched
 
-* Detect completion of matchmaking (「バトルを開始します！」 / "Starting the battle" message）.
-* This allows detecting true start-of-match timing.
-* no technical challenges
+* Condition: Detect completion of matchmaking (「バトルを開始します！」 / "Starting the battle" message）.
+* Note: This allows detecting true start-of-match timing.
+* no technical challenges expected
+
+### result_judge
+
+* Condition: Detect WIN / LOSE
+* Detection: Paint% etc, screenshot timing
+* Port spl1 code
+* Milestone 1
+    * Track the scene
+* Milestone 2
+    * Data detection
+* Provides: Result scenes tracking
+
 
 ### scoreboard
 
-* Detect the scoreboard after a match.
-* This allows detecting true end-of-match timing.
-
+* Condition: Detect the scoreboard after a match.
+* Detection: Screenshot timing, TBD
+* Note: This allows detecting true end-of-match timing.
+* Note: s3s integration would be alternative for this scene
 * Milestone 1 (done)
     * Detect (A) button in yellow
 * Milestone 2
@@ -24,61 +37,119 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
     * crop right line image of table -> k means by 3 or 4 centroids -> determine hue# of each team -> determine top of each table
     * Need re-work if the code is hard-coded for 2 squads mode, so consider tri-color scoreboard at the design of implementation
 
-
 ## in-game events
+
+### Timer
+* Condition: In-game timer is shown
+* Detection: Time value (M:SS) and "overtime"
+* Note: Spl2 Timer code may be reusable
+* Milestone 1:
+    * Detect Timer.
+* Milestone 2:
+    * Read Timer Value.
+* Provides: In-game state tracking
+* Provides: Game start timing detection
 
 ### game_go_sign
 
 * Condition: The match actually started and the timer started counting.
-* Detection of the timing allows us detecting team colors, number of players, and weapon types eventually.
+* Detection: Detection of the timing allows us detecting team colors, number of players, and weapon types eventually.
 * Required by: some of inkling_tracker tasks
+* Provides: Game start timing detection
+* Provides: In-game state tracking
 
 ### game_dead
 
 * Condition: The player is dead, and counting down until respawn.
-* Initial port from spl2 working
-* Background of cause-of-death changed (dark, mono -> dark, colored) 
+* Detection: Timing of death, cause of death
 * The detection allows cause-of-detection, and gathering its training data automatically.
-* no technical challenges; just allow black and yellow color in background
-* Prequisties: game_map
+* Milestone 1 (done)
+    * Initial port from spl2 working (needs update for accuracy)
+    * Background of cause-of-death changed (dark, mono -> dark, colored) 
+    * ja_JP mask (from spl2)
+    * cause_of_death ML model for Spl2 will be the baseline of development. ja_JP model for spl2 is available
+* Milestone 2
+    * Rework accuracy. More better method for "Respawn in ..." Dark/Yellow Background
+    * Rework cause_of_death background filter.
+    * Generate cause_of_death ML model for ja_JP
+* Milestone 3
+    * Localization
+* Prequisties: game_map (for accuracy)
+* Prequisties: List of weapons available in Spl3 - for managing cause_of_detail ML model
+
 
 ### inkling_tracker
 
-* We would like to peform weapon detection because it is useful to detect subweapon & special.
+* Condition:
+* Detection: weapon detection (NN-based?) -> subweapon & special detection
 * Milestone 1: two teams battles
 * Milestone 2: tricolor battles
 * Milestone 3: in cause of some players missing
 
 ### game_map
 
-* Needs implementation
+* Condition: The player opened the stage map while the match.
+* Note: spl2 implementation didn't have enough accuracy. Needs rework
 * Required by: inkling_tracker
 * Required by: game_dead (cause of death detection)
-* spl2 implementation didn't have enough accuracy. Needs to rework
 
 ### game_finish
 
-* port existing scenes from spl1/spl2
-* no technical challenges
+* Condition: The match finished (GAME!) and the match results will show up
+* port existing scenes from spl2
+* no technical challenges expected
+* Provides: Result scenes tracking
 
 ### game_kill
 
+* Condition: The player splatted someone
+* Note: Rename event name from kill to "splat" or something?
 * port existing scenes from spl1/spl2
-* no technical challenges
+* no technical challenges expected
 
 ### special_weapon_activation
 
+* Condition: someone activated specials.
 * Need different approach from spl1/spl2. pending
 * Prequisties: in-game weapon detection, and accurate inkling state detection
 
 ### special_gauge
 
 * Try porting existing implementation
-* no technical challenges
+* no technical challenges expected
 
 ### low_ink
 
 * port existing scenes from spl1/spl2
-* no technical challenges
+* no technical challenges expected
 
+### game_start
 
+* Condtion: Start of the match.
+* Detection: Stage and Match type 
+* Required by: Ranked match battles
+
+## lobby
+
+### public lobby (based on world premiere)
+
+* Condition: In matchmaking / matchmaking has done 
+* Milestone 1 (done)
+    * minimum implementation: lobby_matching, lobby_matched, lobby_matching_canceled
+    * ja_JP mask
+* Milestone 2
+    * Additional matchmaking status (TBD)
+    * Accuracy
+    * localization
+
+### private lobby
+
+* Condition: TBD
+* Nintendo twitter uneviled private lobby image https://twitter.com/SplatoonJP/status/1564176781791219712
+* Looks like similar to traditional implementation
+* Required by: spectator mode
+* Low (or independent) priority
+
+### ranked match lobby
+
+* TBD
