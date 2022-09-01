@@ -43,10 +43,13 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 * Condition: In-game timer is shown
 * Detection: Time value (M:SS) and "overtime"
 * Note: Spl2 Timer code may be reusable
-* Milestone 1:
-    * Detect Timer.
-* Milestone 2:
+* Milestone 1: (done)
+    * Detect center timer.
+* Milestone 2: (done partially)
     * Read Timer Value.
+    * Tri-Color Timer choorinates support.
+* Milestone 3:
+    * "overtime" detection
 * Provides: In-game state tracking
 * Provides: Game start timing detection
 
@@ -109,6 +112,8 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 * event: on_game_kill
 * Note: Rename event name from kill to "splat" or something?
 * port existing scenes from spl1/spl2
+* Milestone 1: detect single game_kill event (done)
+* Milestone 2: detect game_kill combos
 * no technical challenges expected
 
 ### special_weapon_activation
