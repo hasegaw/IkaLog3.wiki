@@ -9,6 +9,10 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 * Condition: Detect completion of matchmaking (「バトルを開始します！」 / "Starting the battle" message）.
 * Note: This allows detecting true start-of-match timing.
 * no technical challenges expected
+* Milestone 1 (done)
+    * Implement in JP
+* Milestone 2
+    * Implement in more languages
 
 ### result_judge
 
@@ -17,7 +21,9 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 * Port spl1 code
 * Milestone 1
     * Track the scene
+    * Implement in JP
 * Milestone 2
+    * Implement in more languages
     * Data detection
 * Provides: Result scenes tracking
 
@@ -29,7 +35,8 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 * Note: This allows detecting true end-of-match timing.
 * Note: s3s integration would be alternative for this scene
 * Milestone 1 (done)
-    * Detect (A) button in yellow
+    * Detect (A) button in yellow (partically done in lobby_matched)
+    * Implement in JP
 * Milestone 2
     * More accurate detector
     * detailed reading: support of tri-colors
@@ -52,6 +59,7 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
     * "overtime" detection
 * Provides: In-game state tracking
 * Provides: Game start timing detection
+* Issue: Confusion in lobby (tri-color timer detection)
 
 ### game_go_sign
 
@@ -64,32 +72,49 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 
 ### game_dead
 
+* Needs update
 * Condition: The player is dead, and counting down until respawn.
-* Detection: Timing of death, cause of death
+* Detection: Timing of death
 * event: on_game_dead
 * The detection allows cause-of-detection, and gathering its training data automatically.
 * Milestone 1 (done)
-    * Initial port from spl2 working (needs update for accuracy)
+    * Initial port from spl2 working, but low accuracy
     * Background of cause-of-death changed (dark, mono -> dark, colored) 
     * ja_JP mask (from spl2)
-    * cause_of_death ML model for Spl2 will be the baseline of development. ja_JP model for spl2 is available
 * Milestone 2
     * Rework accuracy. More better method for "Respawn in ..." Dark/Yellow Background
     * Rework cause_of_death background filter.
-    * Generate cause_of_death ML model for ja_JP
-* Milestone 3
-    * Localization
+    * Need neural network approach? or something new?
 * Prequisties: game_map (for accuracy)
 * Prequisties: List of weapons available in Spl3 - for managing cause_of_detail ML model
+
+### game_dead: cause_of_death
+
+* Needs update
+* event: on_game_dead
+* Detection: cause of death
+* In Splatoon 3:
+    * In some cases respawn is too fast. (less than 2 seconds) - less chances to get cause_of_death images
+    * Bounding box may differ by cause_of_death.
+    * cause_of_death ML model for Spl2 can be the baseline of development. ja_JP model for spl2 is available
+* Approach in IkaLog3:
+    * Decide cause of death bounding box by IKALOG_LANG
+    * Allow more than one bounding box for IKALOG_LANG
+    * Tie cause_of_death with specific bounding box (to reduce confusion)
+    * Confirm with NN-based one shot classification (to reduce confusion)
 
 
 ### inkling_tracker
 
 * Condition:
 * Detection: weapon detection (NN-based?) -> subweapon & special detection
+* Challenges:
+    * tri-color
+    * cram blitz
 * Milestone 1: two teams battles
 * Milestone 2: tricolor battles
 * Milestone 3: in cause of some players missing
+
 
 ### game_map
 
@@ -101,6 +126,8 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 ### game_finish
 
 * Condition: The match finished (GAME!) and the match results will show up
+* In Splatoon 3:
+    * WIPEOUT message would cover some area of the screen
 * event: on_game_finish
 * port existing scenes from spl2
 * no technical challenges expected
@@ -114,6 +141,7 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 * port existing scenes from spl1/spl2
 * Milestone 1: detect single game_kill event (done)
 * Milestone 2: detect game_kill combos
+    * Need X coordinates update
 * no technical challenges expected
 
 ### special_weapon_activation
