@@ -61,12 +61,14 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 * Provides: Game start timing detection
 * Issue: Confusion in lobby (tri-color timer detection)
 
-### game_beginning
+### game_beginning (done)
 
 * Condition: The timer is detected with initial value of 3:00 or 5:00.
 * Detection: Relies on Spl3GameTimer events
 * Provides: Game start timing detection
 * event: on_game_beginning
+* Depends on Spl3GameTimer accuracy.
+
 
 ### game_go_sign
 
