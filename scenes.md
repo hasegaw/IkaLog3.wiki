@@ -61,7 +61,16 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 * Provides: Game start timing detection
 * Issue: Confusion in lobby (tri-color timer detection)
 
+### game_beginning
+
+* Condition: The timer is detected with initial value of 3:00 or 5:00.
+* Detection: Relies on Spl3GameTimer events
+* Provides: Game start timing detection
+* event: on_game_beginning
+
 ### game_go_sign
+
+Replacement by game_beginning possible.
 
 * Condition: The match actually started and the timer started counting.
 * Detection: Detection of the timing allows us detecting team colors, number of players, and weapon types eventually.
@@ -103,17 +112,28 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
     * Tie cause_of_death with specific bounding box (to reduce confusion)
     * Confirm with NN-based one shot classification (to reduce confusion)
 
+### team_colors
 
-### inkling_tracker
+* Condition: detect (number of teams and) team colors at on_game_beginning.
+* event: on_game_team_colors_detected
+* Prequisties: on_game_beginning (as timing of detection)
+* Prequisties: on_game_timer (to filter false-positive events)
+
+### (weapons detection)
+
+* Condition: detect weapons at on_game_beginning (or on_game_team_colors_detected)
+* event: TBD
+* on_game_team_colors_detected should be useful to decide weapon (inkling) ROIs
+* Gather weapon image patches, build ML models for classification.
+
+### inkling_tracker: others
 
 * Condition:
-* Detection: weapon detection (NN-based?) -> subweapon & special detection
+* Detection: inklings alive/dead/absent
 * Challenges:
-    * tri-color
-    * cram blitz
-* Milestone 1: two teams battles
-* Milestone 2: tricolor battles
-* Milestone 3: in cause of some players missing
+    * non-tri-color: Animation makes harder to detect.
+    * tri-color: Needs specific detection codes?
+    * cram blitz: # of crams would prevent the detection. 
 
 
 ### game_map
@@ -122,6 +142,7 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 * Note: spl2 implementation didn't have enough accuracy. Needs rework
 * Required by: inkling_tracker
 * Required by: game_dead (cause of death detection)
+
 
 ### game_finish
 
@@ -132,6 +153,7 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 * port existing scenes from spl2
 * no technical challenges expected
 * Provides: Result scenes tracking
+
 
 ### game_kill
 
@@ -144,11 +166,13 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
     * Need X coordinates update
 * no technical challenges expected
 
+
 ### special_weapon_activation
 
 * Condition: someone activated specials.
 * Need different approach from spl1/spl2. pending
 * Prequisties: in-game weapon detection, and accurate inkling state detection
+
 
 ### special_gauge
 
@@ -156,11 +180,13 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 * Try porting existing implementation
 * no technical challenges expected
 
+
 ### low_ink
 
 * event: game_low_ink
 * port existing scenes from spl1/spl2
 * no technical challenges expected
+
 
 ### game_start
 
@@ -169,7 +195,9 @@ Now we have enough Splatoon 3 footages to work with. We can try coding most of s
 * event: on_game_start
 * Required by: Ranked match battles
 
+
 ## lobby
+
 
 ### public lobby (based on world premiere)
 
