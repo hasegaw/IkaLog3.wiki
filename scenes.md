@@ -119,7 +119,7 @@ Replacement by game_beginning possible.
 * Condition: detect (number of teams and) team colors at on_game_beginning.
 * event: on_game_team_colors_detected
 * Prequisties: on_game_beginning (as timing of detection)
-* Prequisties: on_game_timer (to filter false-positive events)
+* Prequisties: on_game_timer, on_lobby_matching (to filter false-positive events)
 
 ### (weapons detection)
 
@@ -181,6 +181,12 @@ Replacement by game_beginning possible.
 * event: on_game_special_gauge_update
 * Try porting existing implementation
 * no technical challenges expected
+
+### ranked_battle_events
+
+* event: on_game_(splatzone|towercontrol|cramblitz|rainmaker|ranked)_*
+* Condition: Rank event message detected.
+* Prequiesties: Game intro detection (to decide which masks to be activated)
 
 
 ### low_ink
